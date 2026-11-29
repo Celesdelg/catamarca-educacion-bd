@@ -38,6 +38,10 @@ La base está organizada en siete tablas:
 
 La tabla `departamento` funciona como dimensión territorial común para integrar la información de las distintas fuentes.
 
+El diagrama entidad-relación del modelo es el siguiente:
+
+![Diagrama entidad-relación](der_catamarca.png)
+
 ## Archivos del proyecto
 - `der_catamarca.png`: diagrama entidad-relación del modelo, elaborado manualmente en draw.io a partir de `crear_tablas.sql`. Muestra las siete tablas, sus claves primarias (PK) y foráneas (FK) y las cardinalidades.
 - `der_catamarca.drawio`: archivo editable del diagrama, para abrirlo en draw.io.
