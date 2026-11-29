@@ -39,20 +39,25 @@ CREATE TABLE establecimiento (
 CREATE TABLE matricula_primaria (
     id_departamento INTEGER REFERENCES departamento (id_departamento),
     id_segmento INTEGER REFERENCES segmento (id_segmento),
-    matricula INTEGER NOT NULL,
+    matricula INTEGER NOT NULL CHECK (matricula >= 0),
     PRIMARY KEY (id_departamento, id_segmento)
 );
 
 CREATE TABLE condicion_institucional (
     id_departamento INTEGER REFERENCES departamento (id_departamento),
     id_segmento INTEGER REFERENCES segmento (id_segmento),
-    establecimientos INTEGER NOT NULL,
-    con_electricidad INTEGER NOT NULL,
-    con_internet_aulas INTEGER NOT NULL,
-    con_biblioteca INTEGER NOT NULL,
-    con_laboratorio_informatica INTEGER NOT NULL,
-    con_gestion_escolar INTEGER NOT NULL,
-    PRIMARY KEY (id_departamento, id_segmento)
+    establecimientos INTEGER NOT NULL CHECK (establecimientos >= 0),
+    con_electricidad INTEGER NOT NULL CHECK (con_electricidad >= 0),
+    con_internet_aulas INTEGER NOT NULL CHECK (con_internet_aulas >= 0),
+    con_biblioteca INTEGER NOT NULL CHECK (con_biblioteca >= 0),
+    con_laboratorio_informatica INTEGER NOT NULL CHECK (con_laboratorio_informatica >= 0),
+    con_gestion_escolar INTEGER NOT NULL CHECK (con_gestion_escolar >= 0),
+    PRIMARY KEY (id_departamento, id_segmento),
+    CHECK (con_electricidad <= establecimientos
+       AND con_internet_aulas <= establecimientos
+       AND con_biblioteca <= establecimientos
+       AND con_laboratorio_informatica <= establecimientos
+       AND con_gestion_escolar <= establecimientos)
 );
 
 CREATE TABLE desempeno_lengua (
@@ -60,7 +65,7 @@ CREATE TABLE desempeno_lengua (
     id_segmento INTEGER REFERENCES segmento (id_segmento),
     nivel VARCHAR(30) NOT NULL CHECK (nivel IN
         ('Por debajo del nivel básico', 'Básico', 'Satisfactorio', 'Avanzado')),
-    estudiantes NUMERIC NOT NULL,
+    estudiantes NUMERIC NOT NULL CHECK (estudiantes >= 0),
     PRIMARY KEY (id_departamento, id_segmento, nivel)
 );
 

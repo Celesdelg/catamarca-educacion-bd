@@ -1,14 +1,19 @@
 library(DBI)
 library(ggplot2)
 
-con <- dbConnect(
-  RPostgres::Postgres(),
-  dbname   = "catamarca",
-  host     = "localhost",
-  port     = 5432,
-  user     = "postgres",
-  password = rstudioapi::askForPassword("Contraseña de postgres")
-)
+  nombre_base <- "catamarca_prueba_limpia"
+  servidor <- "localhost"
+  puerto <- 5432
+  usuario <- "postgres"
+  
+  con <- dbConnect(
+    RPostgres::Postgres(),
+    dbname = nombre_base,
+    host = servidor,
+    port = puerto,
+    user = usuario,
+    password = rstudioapi::askForPassword("Ingresar contraseña de PostgreSQL")
+  )
 
 dbListTables(con)
 

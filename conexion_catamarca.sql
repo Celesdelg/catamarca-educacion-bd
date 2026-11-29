@@ -1,0 +1,1 @@
+SELECT * FROM departamento ORDER BY 1;
