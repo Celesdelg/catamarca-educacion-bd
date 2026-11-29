@@ -39,13 +39,14 @@ La base está organizada en siete tablas:
 La tabla `departamento` funciona como dimensión territorial común para integrar la información de las distintas fuentes.
 
 ## Archivos del proyecto
-
+- `der_catamarca.png`: diagrama entidad-relación del modelo, elaborado manualmente en draw.io a partir de `crear_tablas.sql`. Muestra las siete tablas, sus claves primarias (PK) y foráneas (FK) y las cardinalidades.
+- `der_catamarca.drawio`: archivo editable del diagrama, para abrirlo en draw.io.
 - `crear_tablas.sql`: crea las tablas, define las claves y restricciones e incorpora los registros de departamento y segmento.
 - `consultas.sql`: crea la vista de oferta educativa y contiene las consultas de análisis.
 - `conexion_catamarca.R`: conecta R con PostgreSQL, recupera información y genera gráficos.
 - `conexion_catamarca.sql`: contiene una consulta de verificación.
 - Archivos `.csv`: contienen los datos que se importan a las tablas correspondientes.
-- Archivos `.png`: contienen los gráficos generados desde R.
+- `grafico_rural.png` y `grafico_recursos.png`: gráficos generados desde R.
 
 ## Instrucciones para reproducir el proyecto
 
